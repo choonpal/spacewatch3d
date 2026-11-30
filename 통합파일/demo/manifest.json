@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pipeline_version": "5.1.9",
-  "bundle_id": "f7bfd1ec382130d29781617ef2e2f2ecead310c27a05c5214066364235cecc32",
+  "bundle_id": "f7bfd1ec382130d29781617ef2e2f2ecead310c27a05c5214066364235cecc32-viewerfix-20261112-viewerfix-20261112-viewerfix-20261112-viewerfix-20261112",
   "run_id": "run",
   "captures": [
     {
@@ -10,7 +10,7 @@
       "views": [
         {
           "id": "vp_frame_00000076",
-          "image": "/pipeline-assets/dorm5/images/vp_frame_00000076.png",
+          "image": "/pipeline-assets/display-images/vp_frame_00000076.png",
           "position": [
             -0.7189926325698848,
             2.3099543165657255,
@@ -48,7 +48,7 @@
           ],
           "alpha_coverage": null,
           "nearest_camera_m": null,
-          "thumbnail": "/pipeline-assets/dorm5/images/vp_frame_00000076.thumbnail.jpg",
+          "thumbnail": "/pipeline-assets/display-images/vp_frame_00000076.thumbnail.jpg",
           "source_frame": {
             "source_frame_index": 76,
             "pts": 227966,
@@ -69,11 +69,27 @@
             "interpolation_alpha": 0.06679999999999975,
             "pose_independently_estimated": false,
             "arc_m": 2.4330152490699017
+          },
+          "original_image": "/pipeline-assets/dorm5/images/vp_frame_00000076.png",
+          "image_provenance": {
+            "method": "SAM2.1+ProPainter",
+            "display_only": true,
+            "source_frame_index": 76,
+            "original_sha256": "d392b3ac746b0e2fa86a9dc5371f3962bbff6a788e431a1ebeef45fb6c28b660",
+            "output_sha256": "d94273903c05a5ae55a6b35174e6f3e016822c60b732f8f2ed8526d4b4e267e5",
+            "outside_mask_byte_equal": true,
+            "original_resolution": [
+              3840,
+              1920
+            ],
+            "reused_exact_result": true,
+            "synthetic_mask_only": true,
+            "ordinary_people_not_targeted": true
           }
         },
         {
           "id": "vp_frame_00000607",
-          "image": "/pipeline-assets/dorm5/images/vp_frame_00000607.png",
+          "image": "/pipeline-assets/display-images/vp_frame_00000607.png",
           "position": [
             -3.1551645596008777,
             6.457381126252422,
@@ -111,7 +127,7 @@
           ],
           "alpha_coverage": null,
           "nearest_camera_m": null,
-          "thumbnail": "/pipeline-assets/dorm5/images/vp_frame_00000607.thumbnail.jpg",
+          "thumbnail": "/pipeline-assets/display-images/vp_frame_00000607.thumbnail.jpg",
           "source_frame": {
             "source_frame_index": 607,
             "pts": 1820705,
@@ -132,11 +148,27 @@
             "interpolation_alpha": 0.4666666666666676,
             "pose_independently_estimated": false,
             "arc_m": 18.278563617290583
+          },
+          "original_image": "/pipeline-assets/dorm5/images/vp_frame_00000607.png",
+          "image_provenance": {
+            "method": "SAM2.1+ProPainter",
+            "display_only": true,
+            "source_frame_index": 607,
+            "original_sha256": "045bf767d9482d7f87c52e59ce1c5bd43154fc22e965319c14bb9ef4903bb99f",
+            "output_sha256": "907fd6fe451c9a02a0b42bc4a9621dda6da9f5cbe46de2820faa52b608e7ab89",
+            "outside_mask_byte_equal": true,
+            "original_resolution": [
+              3840,
+              1920
+            ],
+            "reused_exact_result": false,
+            "synthetic_mask_only": true,
+            "ordinary_people_not_targeted": true
           }
         },
         {
           "id": "vp_frame_00000847",
-          "image": "/pipeline-assets/dorm5/images/vp_frame_00000847.png",
+          "image": "/pipeline-assets/display-images/vp_frame_00000847.png",
           "position": [
             -7.175107205577689,
             1.3759965700072083,
@@ -174,7 +206,7 @@
           ],
           "alpha_coverage": null,
           "nearest_camera_m": null,
-          "thumbnail": "/pipeline-assets/dorm5/images/vp_frame_00000847.thumbnail.jpg",
+          "thumbnail": "/pipeline-assets/display-images/vp_frame_00000847.thumbnail.jpg",
           "source_frame": {
             "source_frame_index": 847,
             "pts": 2540589,
@@ -195,11 +227,27 @@
             "interpolation_alpha": 0.4666666666666643,
             "pose_independently_estimated": false,
             "arc_m": 26.468107827078164
+          },
+          "original_image": "/pipeline-assets/dorm5/images/vp_frame_00000847.png",
+          "image_provenance": {
+            "method": "SAM2.1+ProPainter",
+            "display_only": true,
+            "source_frame_index": 847,
+            "original_sha256": "54776762810d74a2f03499a35afe808ae357335a6914d35af2d714a6a26af77b",
+            "output_sha256": "6df8eceb326a6c40731d825e0b84faf02df779c3a6e48f6cbf4f288c9e4841a8",
+            "outside_mask_byte_equal": true,
+            "original_resolution": [
+              3840,
+              1920
+            ],
+            "reused_exact_result": true,
+            "synthetic_mask_only": true,
+            "ordinary_people_not_targeted": true
           }
         },
         {
           "id": "vp_frame_00001428",
-          "image": "/pipeline-assets/dorm5/images/vp_frame_00001428.png",
+          "image": "/pipeline-assets/display-images/vp_frame_00001428.png",
           "position": [
             -14.799814492888153,
             3.265902191215398,
@@ -237,7 +285,7 @@
           ],
           "alpha_coverage": null,
           "nearest_camera_m": null,
-          "thumbnail": "/pipeline-assets/dorm5/images/vp_frame_00001428.thumbnail.jpg",
+          "thumbnail": "/pipeline-assets/display-images/vp_frame_00001428.thumbnail.jpg",
           "source_frame": {
             "source_frame_index": 1428,
             "pts": 4283312,
@@ -258,11 +306,27 @@
             "interpolation_alpha": 0.2001111111111129,
             "pose_independently_estimated": false,
             "arc_m": 45.11039844818842
+          },
+          "original_image": "/pipeline-assets/dorm5/images/vp_frame_00001428.png",
+          "image_provenance": {
+            "method": "SAM2.1+ProPainter",
+            "display_only": true,
+            "source_frame_index": 1428,
+            "original_sha256": "55938889253a18f2b917f61670f5d18b008b35f7c3e8fd2831b0ef716d78ccdd",
+            "output_sha256": "b993af3e1c0d29a50f8fe18297bedce7d5fbae785d5edc429366797ebc06d316",
+            "outside_mask_byte_equal": true,
+            "original_resolution": [
+              3840,
+              1920
+            ],
+            "reused_exact_result": false,
+            "synthetic_mask_only": true,
+            "ordinary_people_not_targeted": true
           }
         },
         {
           "id": "vp_frame_00001935",
-          "image": "/pipeline-assets/dorm5/images/vp_frame_00001935.png",
+          "image": "/pipeline-assets/display-images/vp_frame_00001935.png",
           "position": [
             -15.747497899682742,
             0.28927404042831734,
@@ -300,7 +364,7 @@
           ],
           "alpha_coverage": null,
           "nearest_camera_m": null,
-          "thumbnail": "/pipeline-assets/dorm5/images/vp_frame_00001935.thumbnail.jpg",
+          "thumbnail": "/pipeline-assets/display-images/vp_frame_00001935.thumbnail.jpg",
           "source_frame": {
             "source_frame_index": 1935,
             "pts": 5804064,
@@ -321,11 +385,27 @@
             "interpolation_alpha": 0.0,
             "pose_independently_estimated": false,
             "arc_m": 60.799156984904606
+          },
+          "original_image": "/pipeline-assets/dorm5/images/vp_frame_00001935.png",
+          "image_provenance": {
+            "method": "SAM2.1+ProPainter",
+            "display_only": true,
+            "source_frame_index": 1935,
+            "original_sha256": "42de305deedac1603ac891c0f9f85decccf0ba5029cd6f43ff67770ac2680473",
+            "output_sha256": "8dccc46b9424c90a576673ab2927221841bbef6029c9b666d46611a0cb8bfe0c",
+            "outside_mask_byte_equal": true,
+            "original_resolution": [
+              3840,
+              1920
+            ],
+            "reused_exact_result": true,
+            "synthetic_mask_only": true,
+            "ordinary_people_not_targeted": true
           }
         },
         {
           "id": "vp_frame_00002355",
-          "image": "/pipeline-assets/dorm5/images/vp_frame_00002355.png",
+          "image": "/pipeline-assets/display-images/vp_frame_00002355.png",
           "position": [
             -10.285173507838811,
             -6.40699671683507,
@@ -363,7 +443,7 @@
           ],
           "alpha_coverage": null,
           "nearest_camera_m": null,
-          "thumbnail": "/pipeline-assets/dorm5/images/vp_frame_00002355.thumbnail.jpg",
+          "thumbnail": "/pipeline-assets/display-images/vp_frame_00002355.thumbnail.jpg",
           "source_frame": {
             "source_frame_index": 2355,
             "pts": 7063861,
@@ -384,11 +464,27 @@
             "interpolation_alpha": 0.0,
             "pose_independently_estimated": false,
             "arc_m": 72.51327093411952
+          },
+          "original_image": "/pipeline-assets/dorm5/images/vp_frame_00002355.png",
+          "image_provenance": {
+            "method": "SAM2.1+ProPainter",
+            "display_only": true,
+            "source_frame_index": 2355,
+            "original_sha256": "4590eed8e55146af465d01d7f5dbe5020c405b0b813a4392c7e5a57c65e3f2f1",
+            "output_sha256": "cc4b1765309920580bdc8a4f2b6f433d3a75a5c893da98b1f8c7c40906879f21",
+            "outside_mask_byte_equal": true,
+            "original_resolution": [
+              3840,
+              1920
+            ],
+            "reused_exact_result": true,
+            "synthetic_mask_only": true,
+            "ordinary_people_not_targeted": true
           }
         },
         {
           "id": "vp_frame_00002654",
-          "image": "/pipeline-assets/dorm5/images/vp_frame_00002654.png",
+          "image": "/pipeline-assets/display-images/vp_frame_00002654.png",
           "position": [
             -13.61580180883445,
             -14.336292934125504,
@@ -426,7 +522,7 @@
           ],
           "alpha_coverage": null,
           "nearest_camera_m": null,
-          "thumbnail": "/pipeline-assets/dorm5/images/vp_frame_00002654.thumbnail.jpg",
+          "thumbnail": "/pipeline-assets/display-images/vp_frame_00002654.thumbnail.jpg",
           "source_frame": {
             "source_frame_index": 2654,
             "pts": 7960710,
@@ -447,11 +543,27 @@
             "interpolation_alpha": 0.9333481497944158,
             "pose_independently_estimated": false,
             "arc_m": 83.05809685917049
+          },
+          "original_image": "/pipeline-assets/dorm5/images/vp_frame_00002654.png",
+          "image_provenance": {
+            "method": "SAM2.1+ProPainter",
+            "display_only": true,
+            "source_frame_index": 2654,
+            "original_sha256": "8de6df8dc008fb561d48ec423b244eea63a7b98e252e41b20a42f2d6053f95b6",
+            "output_sha256": "1d185e91e399344bfb71a4e747e07c7041b63c5208cfa37f626d67d5b9d0a0a3",
+            "outside_mask_byte_equal": true,
+            "original_resolution": [
+              3840,
+              1920
+            ],
+            "reused_exact_result": false,
+            "synthetic_mask_only": true,
+            "ordinary_people_not_targeted": true
           }
         },
         {
           "id": "vp_frame_00002942",
-          "image": "/pipeline-assets/dorm5/images/vp_frame_00002942.png",
+          "image": "/pipeline-assets/display-images/vp_frame_00002942.png",
           "position": [
             -12.426083281381416,
             -25.05091251996242,
@@ -489,7 +601,7 @@
           ],
           "alpha_coverage": null,
           "nearest_camera_m": null,
-          "thumbnail": "/pipeline-assets/dorm5/images/vp_frame_00002942.thumbnail.jpg",
+          "thumbnail": "/pipeline-assets/display-images/vp_frame_00002942.thumbnail.jpg",
           "source_frame": {
             "source_frame_index": 2942,
             "pts": 8824560,
@@ -510,11 +622,27 @@
             "interpolation_alpha": 0.13330370041116846,
             "pose_independently_estimated": false,
             "arc_m": 93.85165463501302
+          },
+          "original_image": "/pipeline-assets/dorm5/images/vp_frame_00002942.png",
+          "image_provenance": {
+            "method": "SAM2.1+ProPainter",
+            "display_only": true,
+            "source_frame_index": 2942,
+            "original_sha256": "d7834918a9861df6bed6fc4b546dc4e66730f9e216eaedfa5f49596796f07a07",
+            "output_sha256": "50aea66ec0082ef7f33d94467077ceb10555ae6b80c0ad7ac31012cb04edfff3",
+            "outside_mask_byte_equal": true,
+            "original_resolution": [
+              3840,
+              1920
+            ],
+            "reused_exact_result": false,
+            "synthetic_mask_only": true,
+            "ordinary_people_not_targeted": true
           }
         },
         {
           "id": "vp_frame_00003494",
-          "image": "/pipeline-assets/dorm5/images/vp_frame_00003494.png",
+          "image": "/pipeline-assets/display-images/vp_frame_00003494.png",
           "position": [
             -8.669638720430582,
             -35.48001285532951,
@@ -552,7 +680,7 @@
           ],
           "alpha_coverage": null,
           "nearest_camera_m": null,
-          "thumbnail": "/pipeline-assets/dorm5/images/vp_frame_00003494.thumbnail.jpg",
+          "thumbnail": "/pipeline-assets/display-images/vp_frame_00003494.thumbnail.jpg",
           "source_frame": {
             "source_frame_index": 3494,
             "pts": 10480298,
@@ -573,11 +701,27 @@
             "interpolation_alpha": 0.9331584680018753,
             "pose_independently_estimated": false,
             "arc_m": 110.85195956656078
+          },
+          "original_image": "/pipeline-assets/dorm5/images/vp_frame_00003494.png",
+          "image_provenance": {
+            "method": "SAM2.1+ProPainter",
+            "display_only": true,
+            "source_frame_index": 3494,
+            "original_sha256": "a18453f19e70c72e5367e0d9d8bc6696342679a9fcf8e8d85b6a46af8058fe56",
+            "output_sha256": "6cab67ec38652e2ec8334b25d57416a094e09271d28f19e752507274058760b8",
+            "outside_mask_byte_equal": true,
+            "original_resolution": [
+              3840,
+              1920
+            ],
+            "reused_exact_result": true,
+            "synthetic_mask_only": true,
+            "ordinary_people_not_targeted": true
           }
         },
         {
           "id": "vp_frame_00003947",
-          "image": "/pipeline-assets/dorm5/images/vp_frame_00003947.png",
+          "image": "/pipeline-assets/display-images/vp_frame_00003947.png",
           "position": [
             -9.953278504875607,
             -40.000920684346546,
@@ -615,7 +759,7 @@
           ],
           "alpha_coverage": null,
           "nearest_camera_m": null,
-          "thumbnail": "/pipeline-assets/dorm5/images/vp_frame_00003947.thumbnail.jpg",
+          "thumbnail": "/pipeline-assets/display-images/vp_frame_00003947.thumbnail.jpg",
           "source_frame": {
             "source_frame_index": 3947,
             "pts": 11839078,
@@ -636,6 +780,22 @@
             "interpolation_alpha": 0.13330370041116466,
             "pose_independently_estimated": false,
             "arc_m": 123.57273641939531
+          },
+          "original_image": "/pipeline-assets/dorm5/images/vp_frame_00003947.png",
+          "image_provenance": {
+            "method": "SAM2.1+ProPainter",
+            "display_only": true,
+            "source_frame_index": 3947,
+            "original_sha256": "b69a6b56ba515e9a8227a091aa7c2225c952a56b941de39b334a61d95074fadd",
+            "output_sha256": "218b512c2c9911796df03089e9b0d4f08ae66d9fd4e1ec842d8555ad0372607b",
+            "outside_mask_byte_equal": true,
+            "original_resolution": [
+              3840,
+              1920
+            ],
+            "reused_exact_result": false,
+            "synthetic_mask_only": true,
+            "ordinary_people_not_targeted": true
           }
         }
       ],
@@ -9277,6 +9437,26 @@
     "current-changes/photos/d865072fc8a66db09041.jpg",
     "current-changes/photos/edaac3a2c5c0e3f55352.jpg",
     "current-changes/photos/f9815477d78b656117ce.jpg",
+    "display-images/vp_frame_00000076.png",
+    "display-images/vp_frame_00000076.thumbnail.jpg",
+    "display-images/vp_frame_00000607.png",
+    "display-images/vp_frame_00000607.thumbnail.jpg",
+    "display-images/vp_frame_00000847.png",
+    "display-images/vp_frame_00000847.thumbnail.jpg",
+    "display-images/vp_frame_00001428.png",
+    "display-images/vp_frame_00001428.thumbnail.jpg",
+    "display-images/vp_frame_00001935.png",
+    "display-images/vp_frame_00001935.thumbnail.jpg",
+    "display-images/vp_frame_00002355.png",
+    "display-images/vp_frame_00002355.thumbnail.jpg",
+    "display-images/vp_frame_00002654.png",
+    "display-images/vp_frame_00002654.thumbnail.jpg",
+    "display-images/vp_frame_00002942.png",
+    "display-images/vp_frame_00002942.thumbnail.jpg",
+    "display-images/vp_frame_00003494.png",
+    "display-images/vp_frame_00003494.thumbnail.jpg",
+    "display-images/vp_frame_00003947.png",
+    "display-images/vp_frame_00003947.thumbnail.jpg",
     "dorm5/images/vp_frame_00000076.png",
     "dorm5/images/vp_frame_00000076.thumbnail.jpg",
     "dorm5/images/vp_frame_00000607.png",
@@ -9301,7 +9481,7 @@
     "dorm5/tour_plan.json"
   ],
   "source_app": "spacewatch3d/apps/autotour360",
-  "image_origin": "original video frames",
+  "image_origin": "original_capture_with_photographer_mask_only_display_inpainting",
   "requested_inputs": {
     "videos": [
       "/workspace/dorm4_dorm5_v5_20261025/source/dorm4.MP4",
@@ -9860,21 +10040,29 @@
         "seconds": 212.33926578611135,
         "reused": true,
         "scope": "original_producer"
+      },
+      {
+        "stage": "뷰어 촬영자 제거 · 새5장",
+        "seconds": 187.30144882947206,
+        "reused": false
       }
     ],
-    "version": "SpaceWatch Final 2026.11.10.1"
+    "version": "SpaceWatch Final 2026.11.12.1"
   },
   "keypoint_changes": {
     "url": "/pipeline-assets/current-changes/overlay.json",
     "source_events": 5,
     "verified_changes": 2,
     "evidence_photographs": 14,
-    "same_frame_erp_boxes": 0
+    "same_frame_erp_boxes": 0,
+    "transferred_erp_boxes": 2,
+    "displayed_erp_boxes": 2
   },
   "change_display_policy": {
     "after_only": true,
     "source_keypoint_scope_only": true,
-    "same_physical_frame_required_for_erp_boxes": true
+    "raw_foreign_frame_bbox_paste": false,
+    "registered_reciprocal_image_transfer": true
   },
   "demo_distribution": {
     "capture": "dorm5",
@@ -9882,5 +10070,15 @@
     "original_image_bytes_preserved": true,
     "calculation_replay": false,
     "note": "Portable display of the completed current run; full source recomputes on the server."
+  },
+  "viewer_person_removal": {
+    "method": "SAM2.1+ProPainter",
+    "display_only": true,
+    "ordinary_people_not_targeted": true,
+    "targets": 10,
+    "native_resolution_preserved": true,
+    "original_evidence_unchanged": true,
+    "review_sha256": "90c7d3154e0dda5871860c1127e88f78f6950fb6e984a34dc6674daf4d8d15a7",
+    "quality": "Synthesized background inside photographer mask; some blur may remain. Not original observation."
   }
 }

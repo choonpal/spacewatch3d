@@ -139,7 +139,11 @@
   },
   "viewer": {
     "enabled": true,
-    "port": 38870
+    "port": 38870,
+    "photographer_display": {
+      "exports": "/workspace/spacewatch_integrated_20261110_8QJn4J/viewer_fix_20261112_8vjws7s8/photographer_retry03/export.json",
+      "review": "/workspace/spacewatch_integrated_20261110_8QJn4J/viewer_fix_20261112_8vjws7s8/photographer_retry03/visual-review.json"
+    }
   },
   "scene": {
     "geometry_floor_fallback": true

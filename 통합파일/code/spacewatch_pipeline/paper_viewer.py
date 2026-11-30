@@ -2,8 +2,9 @@
 
 The native publisher still verifies all plan/render/geometry receipts. This
 wrapper never launches a service: engine.commit does so after saving the receipt.
-Cube/crop boxes are projected into ERP only for the same physical source frame.
-Other actual detector photographs remain available in the in-viewer drawer.
+Same-frame cube/crop boxes use recorded camera rays. Different-frame annotations
+require measured image correspondence or the selected frame's own semantic mask.
+Unsupported photographs remain available in the in-viewer evidence drawer.
 """
 import copy
 import hashlib
@@ -82,7 +83,7 @@ def change_summary(detector):
             "verification_kind": "rule_grouping_not_independent_ground_truth"}
 
 
-def build_changes(manifest, detector, inputs, keypoint_plan, detection_manifest, link_photo):
+def build_changes(manifest, detector, inputs, keypoint_plan, detection_manifest, link_photo, transfer_photo=None):
     """Pure current-plan binding; does not mutate event decisions or infer links."""
     after_id = inputs["after"]["id"]
     captures = {capture["id"]: capture for capture in manifest["captures"]}
@@ -133,13 +134,20 @@ def build_changes(manifest, detector, inputs, keypoint_plan, detection_manifest,
                 if group_id:
                     row["verified_change_ids"].append(group_id)
                 selected = current_views[viewpoint]
-                # Proximity/anchor membership never makes two photographs equal.
-                if selected.get("source_frame", {}).get("source_frame_index") != frame_index:
-                    continue
                 source_view = metadata.get(entry["source_inference_view"], {})
                 if source_view.get("epoch") != 1 or str(source_view.get("frame_id")) != str(frame["id"]):
                     continue
-                angles = bbox_angles(photo, source_view)
+                transferred = None
+                if selected.get("source_frame", {}).get("source_frame_index") == frame_index:
+                    angles = bbox_angles(photo, source_view)
+                elif transfer_photo is not None:
+                    point=event.get('center')
+                    if point is None and event.get('bounds') is not None:
+                        point=np.asarray(event['bounds'],float).mean(0).tolist()
+                    transferred = transfer_photo(dict(photo,target_label=event['label'],target_point=point),source_view,selected,anchor_by_id[aid])
+                    angles = transferred['angular_samples'] if transferred else None
+                else:
+                    angles = None
                 if angles is None:
                     continue
                 rays = np.radians(np.asarray(angles))
@@ -149,7 +157,8 @@ def build_changes(manifest, detector, inputs, keypoint_plan, detection_manifest,
                     "verified_change": group_id, "angular_samples": angles,
                     "yaw": float(np.degrees(np.arctan2(direction[0], direction[2]))),
                     "pitch": float(-np.degrees(np.arctan2(direction[1], np.hypot(direction[0], direction[2])))),
-                    "evidence_ids": [eid], "display_origin": "same_source_frame_recorded_cube_camera_rays",
+                    "evidence_ids": [eid], "display_origin": transferred['display_origin'] if transferred else "same_source_frame_recorded_cube_camera_rays",
+                    "correspondence": transferred.get('correspondence') if transferred else None,
                     "frame_binding": {"source_frame_index": frame_index, "input_frame_id": str(frame["id"]), "input_image_sha256": frame["sha256"],
                                       "selected_viewpoint_id": viewpoint, "source_inference_view": entry["source_inference_view"], "current_anchor_id": aid}})
     for row in rows.values():
@@ -161,15 +170,27 @@ def build_changes(manifest, detector, inputs, keypoint_plan, detection_manifest,
                 merged[item["id"]] = item
             else:
                 prior = merged[item["id"]]
-                prior["angular_samples"] += item["angular_samples"]
+                # Prefer the grouped class's own evidence (e.g. person over its chair context).
+                group_label = group_by_id.get(item['id'],{}).get('label')
+                old_label = next((e['label'] for e in events if e['id']==prior['source_event_id']),None)
+                new_label = next((e['label'] for e in events if e['id']==item['source_event_id']),None)
+                if group_label and new_label==group_label and old_label!=group_label:
+                    merged[item['id']] = item
+                    prior = item
+                elif not group_label or old_label==new_label:
+                    prior["angular_samples"] += item["angular_samples"]
                 prior["event_ids"] = sorted(set(prior["event_ids"] + item["event_ids"]))
                 prior["evidence_ids"] = sorted(set(prior["evidence_ids"] + item["evidence_ids"]))
         row["items"] = list(merged.values())
     return {"schema": "paper-native-current-changes-v1", "after_capture": after_id,
             "captures": {cid: {"views": list(rows.values()) if cid == after_id else [{"viewpoint_id": view["id"], "items": [], "evidence_ids": [], "event_ids": [], "verified_change_ids": []} for view in capture["views"]]} for cid, capture in captures.items()},
             "verified_changes": groups, "source_events": source_events, "evidence": evidence,
-            "counts": {"source_events": len(events), "verified_changes": len(groups), "evidence_photographs": len(evidence), "same_frame_erp_boxes": sum(len(row["items"]) for row in rows.values())},
-            "policy": {"after_only": True, "current_anchor_scope_only": True, "cross_frame_bbox_reuse": False, "unmatched_photo_evidence": "in_viewer_drawer"}}
+            "counts": {"source_events": len(events), "verified_changes": len(groups), "evidence_photographs": len(evidence),
+                "same_frame_erp_boxes": sum(item['display_origin']=='same_source_frame_recorded_cube_camera_rays' for row in rows.values() for item in row['items']),
+                "transferred_erp_boxes": sum(item['display_origin']!='same_source_frame_recorded_cube_camera_rays' for row in rows.values() for item in row['items']),
+                "displayed_erp_boxes": sum(len(row['items']) for row in rows.values())},
+            "policy": {"after_only": True, "current_anchor_scope_only": True, "cross_frame_bbox_reuse": False,
+                "cross_frame_annotation_requires_reciprocal_image_correspondence": True,"unmatched_photo_evidence": "in_viewer_drawer"}}
 
 
 def viewer(job):
@@ -188,7 +209,7 @@ def viewer(job):
         capture["metric_scale_verified"] = coordinates["captures"][capture["id"]]
     details = manifest.pop("survey", {})
     manifest["runtime_details"] = {key: details[key] for key in ("ratings", "noise", "timings") if key in details}
-    manifest["runtime_details"]["version"] = "SpaceWatch Final 2026.11.10.1"
+    manifest["runtime_details"]["version"] = "SpaceWatch Final 2026.11.12.1"
     change = job["dependencies"].get("pair.changes")
     overlay = None
     if change:
@@ -228,14 +249,26 @@ def viewer(job):
                 manifest["assets"].append(relative)
             return "/pipeline-assets/" + relative
 
-        overlay = build_changes(manifest, detector, read(input_path), read(keypoint_path), read(detection_manifest_path), link_photo)
+        from .viewer_annotations import SubprocessPhotoTransfer,semantic_sources
+        transfer_audit=[]
+        transfer=SubprocessPhotoTransfer(bundle,root,read(trusted(root/'registration.json')),
+            out/'annotation-tasks',job['config']['runtime']['quality_python'],transfer_audit,
+            semantic_sources(manifest,input_path,job['config']['captures']))
+        overlay = build_changes(manifest, detector, read(input_path), read(keypoint_path), read(detection_manifest_path), link_photo,transfer)
+        save(out/'annotation-transfer-audit.json',transfer_audit)
         overlay["provenance"] = {"viewer_data": receipts[str(data_path)], "inputs_manifest": receipts[str(input_path)], "keypoint_plan": receipts[str(keypoint_path)], "detection_manifest": receipts[str(detection_manifest_path)]}
         relative = "current-changes/overlay.json"
         save(bundle / relative, overlay)
         manifest["assets"].append(relative)
         manifest["keypoint_changes"] = {"url": "/pipeline-assets/" + relative, **overlay["counts"]}
         manifest["changes"] = change_summary(detector)
-    manifest["change_display_policy"] = {"after_only": True, "source_keypoint_scope_only": True, "same_physical_frame_required_for_erp_boxes": True}
+    manifest["change_display_policy"] = {"after_only": True, "source_keypoint_scope_only": True,
+        "raw_foreign_frame_bbox_paste": False,"registered_reciprocal_image_transfer": True}
+    display=job['config'].get('viewer',{}).get('photographer_display')
+    if display:
+        from .viewer_photographer import apply_display
+        display_records=apply_display(manifest,bundle,display['exports'],display['review'])
+        save(out/'photographer-display-receipt.json',display_records)
     manifest["bundle_id"] = digest({"native_bundle": manifest["bundle_id"], "current_changes": overlay, "publisher": "paper-native-v1"})
     save(bundle / "manifest.json", manifest)
     return result(out, **{**native_result, "service": None, "changes": manifest.get("changes"), "paper_native_integrated": True,

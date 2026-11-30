@@ -52,6 +52,19 @@ class CurrentNativeViewerContract(unittest.TestCase):
         self.assertEqual(nearby["verified_change_ids"], ["change-a"])
         self.assertEqual(first["items"][0]["frame_binding"]["source_frame_index"], 20)
 
+    def test_registered_transfer_can_annotate_a_different_selected_frame(self):
+        values=fixture();original=copy.deepcopy(values[1]);calls=[]
+        def transfer(photo,metadata,selected,anchor):
+            calls.append((selected['id'],anchor['id']))
+            return dict(angular_samples=[[-4,-3],[4,-3],[4,3],[-4,3]],
+                display_origin='registered_test',correspondence={'status':'supported'})
+        result=build_changes(*values,lambda photo:'/pipeline-assets/actual.jpg',transfer)
+        self.assertEqual(calls,[('fresh-b','anchor-b')])
+        self.assertEqual(result['counts']['displayed_erp_boxes'],2)
+        self.assertEqual(result['counts']['transferred_erp_boxes'],1)
+        self.assertEqual(values[1],original)
+        self.assertTrue(all(not row['items'] for row in result['captures']['before']['views']))
+
     def test_source_decision_is_unchanged_and_group_is_separate(self):
         values = fixture()
         before = copy.deepcopy(values[1])

@@ -8,7 +8,7 @@
       "returncode": 0,
       "summary": {
         "group": "geometry",
-        "tests": 126,
+        "tests": 131,
         "passed": true,
         "failures": 0,
         "errors": 0,
@@ -26,6 +26,19 @@
         "failures": 0,
         "errors": 0,
         "skipped": 1
+      }
+    },
+    {
+      "group": "quality",
+      "python": "/workspace/v1_splatfacto_comparison_20261025/env/bin/python",
+      "returncode": 0,
+      "summary": {
+        "group": "quality",
+        "tests": 5,
+        "passed": true,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
       }
     },
     {

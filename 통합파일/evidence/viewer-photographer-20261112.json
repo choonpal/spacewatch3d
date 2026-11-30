@@ -1,0 +1,166 @@
+{
+  "rows": [
+    {
+      "view_id": "vp_frame_00000076",
+      "method": "SAM2.1+ProPainter",
+      "display_only": true,
+      "source_frame_index": 76,
+      "original_sha256": "d392b3ac746b0e2fa86a9dc5371f3962bbff6a788e431a1ebeef45fb6c28b660",
+      "output_sha256": "d94273903c05a5ae55a6b35174e6f3e016822c60b732f8f2ed8526d4b4e267e5",
+      "outside_mask_byte_equal": true,
+      "original_resolution": [
+        3840,
+        1920
+      ],
+      "reused_exact_result": true,
+      "synthetic_mask_only": true,
+      "ordinary_people_not_targeted": true
+    },
+    {
+      "view_id": "vp_frame_00000607",
+      "method": "SAM2.1+ProPainter",
+      "display_only": true,
+      "source_frame_index": 607,
+      "original_sha256": "045bf767d9482d7f87c52e59ce1c5bd43154fc22e965319c14bb9ef4903bb99f",
+      "output_sha256": "907fd6fe451c9a02a0b42bc4a9621dda6da9f5cbe46de2820faa52b608e7ab89",
+      "outside_mask_byte_equal": true,
+      "original_resolution": [
+        3840,
+        1920
+      ],
+      "reused_exact_result": false,
+      "synthetic_mask_only": true,
+      "ordinary_people_not_targeted": true
+    },
+    {
+      "view_id": "vp_frame_00000847",
+      "method": "SAM2.1+ProPainter",
+      "display_only": true,
+      "source_frame_index": 847,
+      "original_sha256": "54776762810d74a2f03499a35afe808ae357335a6914d35af2d714a6a26af77b",
+      "output_sha256": "6df8eceb326a6c40731d825e0b84faf02df779c3a6e48f6cbf4f288c9e4841a8",
+      "outside_mask_byte_equal": true,
+      "original_resolution": [
+        3840,
+        1920
+      ],
+      "reused_exact_result": true,
+      "synthetic_mask_only": true,
+      "ordinary_people_not_targeted": true
+    },
+    {
+      "view_id": "vp_frame_00001428",
+      "method": "SAM2.1+ProPainter",
+      "display_only": true,
+      "source_frame_index": 1428,
+      "original_sha256": "55938889253a18f2b917f61670f5d18b008b35f7c3e8fd2831b0ef716d78ccdd",
+      "output_sha256": "b993af3e1c0d29a50f8fe18297bedce7d5fbae785d5edc429366797ebc06d316",
+      "outside_mask_byte_equal": true,
+      "original_resolution": [
+        3840,
+        1920
+      ],
+      "reused_exact_result": false,
+      "synthetic_mask_only": true,
+      "ordinary_people_not_targeted": true
+    },
+    {
+      "view_id": "vp_frame_00001935",
+      "method": "SAM2.1+ProPainter",
+      "display_only": true,
+      "source_frame_index": 1935,
+      "original_sha256": "42de305deedac1603ac891c0f9f85decccf0ba5029cd6f43ff67770ac2680473",
+      "output_sha256": "8dccc46b9424c90a576673ab2927221841bbef6029c9b666d46611a0cb8bfe0c",
+      "outside_mask_byte_equal": true,
+      "original_resolution": [
+        3840,
+        1920
+      ],
+      "reused_exact_result": true,
+      "synthetic_mask_only": true,
+      "ordinary_people_not_targeted": true
+    },
+    {
+      "view_id": "vp_frame_00002355",
+      "method": "SAM2.1+ProPainter",
+      "display_only": true,
+      "source_frame_index": 2355,
+      "original_sha256": "4590eed8e55146af465d01d7f5dbe5020c405b0b813a4392c7e5a57c65e3f2f1",
+      "output_sha256": "cc4b1765309920580bdc8a4f2b6f433d3a75a5c893da98b1f8c7c40906879f21",
+      "outside_mask_byte_equal": true,
+      "original_resolution": [
+        3840,
+        1920
+      ],
+      "reused_exact_result": true,
+      "synthetic_mask_only": true,
+      "ordinary_people_not_targeted": true
+    },
+    {
+      "view_id": "vp_frame_00002654",
+      "method": "SAM2.1+ProPainter",
+      "display_only": true,
+      "source_frame_index": 2654,
+      "original_sha256": "8de6df8dc008fb561d48ec423b244eea63a7b98e252e41b20a42f2d6053f95b6",
+      "output_sha256": "1d185e91e399344bfb71a4e747e07c7041b63c5208cfa37f626d67d5b9d0a0a3",
+      "outside_mask_byte_equal": true,
+      "original_resolution": [
+        3840,
+        1920
+      ],
+      "reused_exact_result": false,
+      "synthetic_mask_only": true,
+      "ordinary_people_not_targeted": true
+    },
+    {
+      "view_id": "vp_frame_00002942",
+      "method": "SAM2.1+ProPainter",
+      "display_only": true,
+      "source_frame_index": 2942,
+      "original_sha256": "d7834918a9861df6bed6fc4b546dc4e66730f9e216eaedfa5f49596796f07a07",
+      "output_sha256": "50aea66ec0082ef7f33d94467077ceb10555ae6b80c0ad7ac31012cb04edfff3",
+      "outside_mask_byte_equal": true,
+      "original_resolution": [
+        3840,
+        1920
+      ],
+      "reused_exact_result": false,
+      "synthetic_mask_only": true,
+      "ordinary_people_not_targeted": true
+    },
+    {
+      "view_id": "vp_frame_00003494",
+      "method": "SAM2.1+ProPainter",
+      "display_only": true,
+      "source_frame_index": 3494,
+      "original_sha256": "a18453f19e70c72e5367e0d9d8bc6696342679a9fcf8e8d85b6a46af8058fe56",
+      "output_sha256": "6cab67ec38652e2ec8334b25d57416a094e09271d28f19e752507274058760b8",
+      "outside_mask_byte_equal": true,
+      "original_resolution": [
+        3840,
+        1920
+      ],
+      "reused_exact_result": true,
+      "synthetic_mask_only": true,
+      "ordinary_people_not_targeted": true
+    },
+    {
+      "view_id": "vp_frame_00003947",
+      "method": "SAM2.1+ProPainter",
+      "display_only": true,
+      "source_frame_index": 3947,
+      "original_sha256": "b69a6b56ba515e9a8227a091aa7c2225c952a56b941de39b334a61d95074fadd",
+      "output_sha256": "218b512c2c9911796df03089e9b0d4f08ae66d9fd4e1ec842d8555ad0372607b",
+      "outside_mask_byte_equal": true,
+      "original_resolution": [
+        3840,
+        1920
+      ],
+      "reused_exact_result": false,
+      "synthetic_mask_only": true,
+      "ordinary_people_not_targeted": true
+    }
+  ],
+  "ordinary_people_not_targeted": true,
+  "original_detection_RGB_and_decisions_unchanged": true
+}

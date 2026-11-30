@@ -17,7 +17,9 @@ const table=(target,headers,rows)=>{const t=document.createElement('table'),h=t.
 const pct=x=>Number.isFinite(x)?(100*x).toFixed(1)+'%':'—';
 const duration=x=>Number.isFinite(x)?(x>=60?`${Math.floor(x/60)}분 ${(x%60).toFixed(1)}초`:`${x.toFixed(2)}초`):'—';
 const changeRow=(id=capture?.id,view=views[index])=>overlayData?.captures?.[id]?.views.find(r=>r.viewpoint_id===view?.id);
-const changeState=row=>row?.verified_change_ids?.length||row?.items?.some(item=>item.verified_change)?'estimated':row?.evidence_ids?.length?'deferred':originalChangeState(row);
+// Marker colour refers to annotations actually supported in this panorama.
+// Evidence from an unmatched nearby photograph remains in the drawer only.
+const changeState=row=>row?.items?.some(item=>item.verified_change)?'estimated':originalChangeState(row);
 const markerColor=row=>({estimated:'#ff5757',deferred:'#ffb432',none:'#a7d4e6'}[changeState(row)]);
 const boxesEnabled=()=>$('toggle-changes').getAttribute('aria-pressed')==='true';
 function changeLabels(){if(!pano)return;const layer=$('change-labels');layer.replaceChildren();const row=changeRow();
@@ -117,7 +119,7 @@ async function select(next,navigationDirection=null){stopViewKeys();if(!views.le
  }
  if(id!==token)return;
  index=next;focusChangeIndex=0;$('focus-changes').textContent='◎';motionPoint=null;pano.setMedia(img);if(heading)pano.setView(heading);pano.render();travelPlayer?.finish();$('loading').hidden=true;$('panorama').classList.remove('moving');
- $('display-restored').disabled=!target.original_image;$('view-label').textContent=`K${index+1}`;$('counter').textContent=`${capture.id.toUpperCase()} · ${index+1} / ${views.length}`;$('frame-select').value=String(index);arrows();
+ $('display-restored').disabled=!target.original_image;$('display-restored').closest('label').hidden=!target.original_image;$('view-label').textContent=`K${index+1}`;$('counter').textContent=`${capture.id.toUpperCase()} · ${index+1} / ${views.length}`;$('frame-select').value=String(index);arrows();
  transition=null;drawMap();if(!$('evidence-panel').hidden)evidenceCards(false);}
 function settings(){const s=manifest.runtime_details||{},inputs=manifest.requested_inputs||{};$('manual').replaceChildren();for(const line of inputs.manual||[])text('li',line,$('manual'));
  const units=manifest.coordinate_units||'u';$('coordinate-note').textContent=`지도 좌표 단위는 ${units}${units==='u'?'(재구성 단위)':''}입니다.${manifest.metric_scale_verified?'':' 실제 미터 단위로 검증하지 않았습니다.'}`;

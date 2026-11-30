@@ -1,6 +1,6 @@
 {
   "schema": "spacewatch.final_program_release.v1",
-  "version": "2026.11.10.1",
+  "version": "2026.11.12.1",
   "status": "final_program_release",
   "full_pipeline_entry": "code/spacewatch.py",
   "portable_viewer_entry": "demo.py",
@@ -8,7 +8,7 @@
   "pipeline_calculation_run": "/workspace/spacewatch_integrated_20261110_8QJn4J/execution06/run",
   "connected_execution_verified": true,
   "regression": {
-    "tests": 174,
+    "tests": 184,
     "failures": 0,
     "errors": 0,
     "skipped": 1,
@@ -19,7 +19,7 @@
         "returncode": 0,
         "summary": {
           "group": "geometry",
-          "tests": 126,
+          "tests": 131,
           "passed": true,
           "failures": 0,
           "errors": 0,
@@ -37,6 +37,19 @@
           "failures": 0,
           "errors": 0,
           "skipped": 1
+        }
+      },
+      {
+        "group": "quality",
+        "python": "/workspace/v1_splatfacto_comparison_20261025/env/bin/python",
+        "returncode": 0,
+        "summary": {
+          "group": "quality",
+          "tests": 5,
+          "passed": true,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
         }
       },
       {
@@ -138,5 +151,28 @@
     "paper_result_exactly_reproduced": false
   },
   "method_integration_complete": true,
-  "historical_effectiveness_evaluation_is_separate": true
+  "historical_effectiveness_evaluation_is_separate": true,
+  "viewer_fixes": {
+    "photographer_removed_views": 10,
+    "displayed_change_boxes": 2,
+    "exact_selected_views_unchanged": true,
+    "detection_inputs_and_decisions_unchanged": true,
+    "original_display_switch": true,
+    "old_release_preserved": true
+  },
+  "viewer_revision": {
+    "version": "2026.11.12.1",
+    "calculation_run_unchanged": true,
+    "prior_archive_and_github_not_updated": true,
+    "display_review": "/workspace/spacewatch_integrated_20261110_8QJn4J/viewer_fix_20261112_8vjws7s8/photographer_retry03/visual-review.json",
+    "supported_panorama_groups": [
+      "CH-01",
+      "CH-02"
+    ],
+    "all_original_candidates_unresolved": true,
+    "annotation_receipt": "/workspace/spacewatch_integrated_20261110_8QJn4J/viewer_fix_20261112_8vjws7s8/annotation-report.json",
+    "original_source_rgb_unchanged": true,
+    "original_selected_views_and_poses_unchanged": true,
+    "photographer_cleanup_quality": "Synthesized mask-only background; blur/dark artifacts remain; raw switch available"
+  }
 }

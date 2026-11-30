@@ -5,6 +5,6 @@ RESUMED test
 {"group": "reconstruction", "tests": 15, "passed": true, "failures": 0, "errors": 0, "skipped": 0}
 ...............
 ----------------------------------------------------------------------
-Ran 15 tests in 1.920s
+Ran 15 tests in 2.012s
 
 OK

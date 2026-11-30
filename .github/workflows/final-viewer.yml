@@ -1,0 +1,36 @@
+name: Final viewer
+
+on:
+  push:
+    paths:
+      - '통합파일/**'
+      - 'tools/check_final_viewer.py'
+      - '.github/workflows/final-viewer.yml'
+  pull_request:
+    paths:
+      - '통합파일/**'
+      - 'tools/check_final_viewer.py'
+      - '.github/workflows/final-viewer.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /통합파일/
+            /tools/check_final_viewer.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Test the portable server contract
+        run: python -B 통합파일/test_demo.py
+      - name: Check the shipped release and serve the Dorm5 demo
+        run: python -B tools/check_final_viewer.py

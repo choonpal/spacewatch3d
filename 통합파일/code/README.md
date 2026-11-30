@@ -3,7 +3,9 @@
 이 묶음은 결과 사진이나 예전 선정 결과를 재생하는 묶음이 아니라 실행 소스이다.
 설문 응답·설문 분석 코드는 포함하지 않는다. 계산 실행은 `execution06/run`에서
 뷰어까지 완료했다. 배포 범위는 상위 `RELEASE.json`, 실제 계산 상태는
-`evidence/calculation_status.json`을 따르며, 원본부터의 전체 재복원 검증과 구분한다.
+[실행 기록](../evidence/calculation_status.json)을 따르며, 원본부터의 전체 재복원 검증과 구분한다.
+
+이 파일은 현재 통합 계산의 실행 안내다. 함께 보존한 `README.txt`와 `START_HERE.txt`에는 통합 이전 v5 계열의 실행 절차가 담겨 있다. Dorm5 결과를 바로 열려면 [최종 뷰어 실행법](../README.md)을 따른다.
 
 ## 실행 경로
 
@@ -17,7 +19,7 @@
 ### 검증된 상류 자료에서 이어 실행
 
 ```bash
-cd /workspace/spacewatch_integrated_20261110_8QJn4J/final_release_v1/code
+cd /workspace/spacewatch_integrated_20261110_8QJn4J/viewer_fix_20261112_8vjws7s8/release/code
 python3 spacewatch.py doctor --config configs/dorm45-paper.json
 python3 spacewatch.py start --config configs/dorm45-paper.json --output ../runs/new_run
 python3 spacewatch.py status --output ../runs/new_run
@@ -75,7 +77,7 @@ GPU 여유가 없다고 다른 사용자의 작업을 중단하지 않는다.
 - `code/tools/mesh_simsac/`: 채택된 최종 RGB 변화 소스
 - `inputs/`: 필요한 중요도 캐시와 소규모 의미 메시/프로필 입력
 - `evidence/`: 출처·해시·논문 로직 대조·시험·실제 실행 기록
-- `execution*/`: 수정 전 실패와 소스 동결 실측 실행. 과거 실행은 덮어쓰지 않음
+- 학교 서버의 `execution*/`: 수정 전 실패와 소스 동결 실측 실행. 실행 결과 요약은 [배포 근거 자료](../evidence/)에 보관한다.
 
 대형 원본 영상, 점군/중간 복원 배열, 전체 2D 라벨 캐시 및 모델은 서버의 원래
 입력 경로를 유지한다. 소스 배포 파일에 거대 모델·영상·점군을 불필요하게 복제하지

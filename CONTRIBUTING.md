@@ -1,70 +1,46 @@
-# 병렬 개발 방법
+# SpaceWatch3D 기여 안내
 
-## 작업을 나누는 기준
+작업을 시작할 때 먼저 실행할 프로그램을 선택합니다. 최종 데모 화면과 계산 코드는 `통합파일/`에 있고, 개별 단계와 독립 앱을 개발하던 코드는 저장소 최상위의 `src/`, `apps/`, `tools/`에 있습니다. 두 위치의 뷰어와 변화탐지 코드에는 서로 다른 버전이 포함되어 있습니다.
 
-`main`은 공통 규약과 통합 코드의 기준입니다. 각 작업은 최신 main에서 만든 짧은 task 브랜치에서 진행하고 PR로 통합합니다.
-모든 task를 하나의 개인 브랜치에 누적하거나 한 PR에서 여러 task의 구현을 동시에 바꾸는 방식은 피합니다.
-작업 브랜치는 실제 구현을 시작할 때 생성합니다. 담당자를 추측해 CODEOWNERS나 reviewer를 지정하지 않습니다.
+| 작업 | 수정할 위치 | 결과를 확인할 곳 |
+|---|---|---|
+| 최종 Dorm5 데모 화면과 사진 표시 | [데모 서버](통합파일/demo.py), [통합 뷰어](통합파일/code/apps/autotour360/), [데모 자료](통합파일/demo/) | 데모를 열어 해당 지점의 사진·표시·원본 전환 확인 |
+| 최종 계산 단계와 연결 | [통합 계산 코드](통합파일/code/README.md), [설정](통합파일/code/configs/) | 해당 환경에서 실행한 단계의 출력과 [검증 기록](통합파일/evidence/) |
+| 단계별 API, 합성 입력, 독립 뷰어, 변화 비교 도구 | [팀 개발 패키지](src/spacewatch3d/), [독립 앱](apps/autotour360/), [도구](tools/) | 공통 규약, 해당 단계 또는 뷰어의 테스트 |
+| 독립 실험과 재현 자료 | [실험 디렉터리](experiments/), [기술 문서](docs/README.md) | 사용한 코드 버전·촬영 회차·입력·검증 결과 |
 
-| 영역 | 편집 원칙 |
-|---|---|
-| 내 task 디렉터리·내 task 테스트 | 독립적으로 수정 |
-| `task_api.py`, `registry.py`, `contracts.py`, `schemas/` | 영향받는 생산·소비 task와 사전 합의 후 별도 PR |
-| 공용 fixture | 기존 fixture를 덮어쓰기보다 별도 사례 추가; 규약 변경 시 함께 갱신 |
-| README·협업 문서·CI | 관련 변경만 작게 통합 |
-| 다른 task의 내부 코드 | 직접 import하지 않고 manifest와 파일로 연결 |
+## 최종본 변경 확인
 
-## 새 작업 시작
+저장소 최상위에서 다음 명령으로 데모 서버의 동작을 검사하고 브라우저 화면을 확인할 수 있습니다. 데모는 Python 3.10 이상의 표준 라이브러리만 사용합니다.
 
 ```bash
-git switch main
-git pull --ff-only origin main
-git switch -c task/5a-change-detection/registration-baseline
-python -m spacewatch3d check-fixtures --task 5a
+python3 통합파일/test_demo.py
+python3 -B tools/check_final_viewer.py
+python3 통합파일/demo.py --port 8766
 ```
 
-로컬 수정이 있는 상태라면 먼저 해당 작업 브랜치에서 커밋합니다. 기존 브랜치에서 진행 중인 내용은 [이관 가이드](docs/migration.md)를 참고합니다.
+[로컬 Dorm5 데모](http://127.0.0.1:8766/pipeline.html?capture=dorm5#tour)에서 변경한 기능을 확인합니다. 선정 지점이나 변화탐지를 수정했다면 입력 프레임·카메라 자세·결과의 관계를 기록합니다. 표시만 수정했다면 원본 영상과 계산 결과를 확인할 수 있는 자료를 남깁니다. 최종 배포 파일을 교체할 때는 배포 버전, 파일 목록·체크섬과 해당 검증 기록도 함께 갱신합니다. [배포 정보](통합파일/RELEASE.json) · [파일 목록](통합파일/MANIFEST.json)
 
-## 환경과 실행
+전체 계산은 서버의 모델과 단계별 Python 환경을 사용합니다. 재실행한 단계, 출처를 확인해 재사용한 입력, 아직 확인하지 못한 범위를 PR에 적습니다. 시험 명령과 필요한 외부 자원은 [전체 계산 안내](통합파일/code/README.md)를 따릅니다.
 
-공통 환경: `python -m pip install -e .`.
-모델 Python/CUDA 버전이 서로 충돌하면 task별 가상환경을 별도로 만듭니다. 별도 환경에서도 이 패키지와 해당 task의 의존성을 설치한 후 같은 manifest 규약을 사용합니다.
-task backend는 무거운 모델을 모듈 import 시점에 로딩하지 않습니다. `run`이나 해당 backend 함수 안에서 로딩합니다.
+## 팀 개발 패키지 변경 확인
 
-모든 task는 `TaskRequest(inputs, output_dir, config)`를 받아 자기 출력 manifest의 `Path`를 반환합니다.
-입력 파일은 읽기 전용으로 다루며, 출력 경로는 실행마다 새로 지정합니다.
-공통 CLI에는 자동 실행 스케줄러가 없습니다. task별 CLI를 별도 프로세스로 실행할 수 있으며 GPU 자원 배분은 실행 환경에서 조정합니다.
-
-## main 변화 가져오기
-
-작업 내용을 커밋한 뒤 자신의 task 브랜치에서 실행합니다.
+저장소 최상위에서 아래 명령을 실행합니다. 특정 단계만 확인할 때는 `check-fixtures --task 5a`처럼 작업 번호를 지정합니다.
 
 ```bash
-git fetch origin main
-git merge origin/main
-```
-
-충돌은 변경 이유를 확인해 해결합니다. 다른 사람의 수정이나 원격 이력을 force push로 덮어쓰지 않습니다.
-
-## PR에 포함할 내용
-
-- 변경 task와 목적, 출력 동작
-- 입력 데이터 또는 재현 가능한 작은 fixture
-- 모델 repository·commit/revision, Python/CUDA, 설치 명령
-- 실행 명령 및 실제 검증 결과
-- 공통 규약 변경 여부, 관련 task에 미치는 영향
-- 아직 구현하지 못한 범위와 관측된 한계
-
-```bash
+python -m pip install -e ".[test]"
 python -m spacewatch3d check-fixtures
 python -m unittest discover -s tests -v
 ```
 
-CI는 CPU 환경에서 규약과 scaffold를 검사합니다. 실제 모델 추론 정확도나 GPU 메모리 적합성을 보증하지 않습니다.
-PR template은 기록 양식이며 branch protection을 설정하거나 사람에게 리뷰를 요청하지 않습니다.
+각 단계는 `TaskRequest(inputs, output_dir, config)`를 받아 자기 출력 manifest의 경로를 반환합니다. 모델은 해당 단계의 실행 함수에서 불러옵니다. 입력은 읽기 전용으로 쓰고 출력은 실행별 경로에 저장합니다. Python·CUDA 요구 사항이 다른 단계는 각자 호환되는 환경에서 실행합니다.
 
-## 실제 데이터 저장
+공통 API·스키마를 바꿀 때는 영향을 받는 단계와 변경 내용을 협의하고 규약 문서·예제·테스트를 함께 갱신합니다. 독립 앱은 앱 디렉터리의 실행법과 테스트를 따릅니다. [입출력 규약](docs/contracts.md) · [작업별 패키지](src/spacewatch3d/tasks/) · [AUTO TOUR 360](apps/autotour360/README.md)
 
-영상·점군·GLB·모델 가중치는 기본적으로 Git에 올리지 않습니다. `data/`, `outputs/`, `weights/`, `third_party/`를 사용합니다.
-공유 저장소에 산출물을 올릴 경우 README에 접근 방법·원본 출처·버전·필요시 체크섬을 기록합니다.
-외부 모델의 코드와 가중치 사용 조건은 해당 task README에서 출처와 함께 관리합니다.
+## 브랜치와 변경 기록
+
+최신 `main`에서 작업 브랜치를 만들고 한 PR에 서로 관련된 변경을 담습니다. 기존 작업을 가져올 때는 원래 브랜치·커밋과 옮긴 범위를 남깁니다. PR에는 입력 예제, 재현 명령, 실행 환경과 모델 버전, 관측한 결과 및 한계를 적습니다. [기존 브랜치 이관 기록](docs/migration.md)
+
+팀 개발 환경에서 실제 입력·결과·가중치·외부 코드는 각각 [data/](data/), [outputs/](outputs/), [weights/](weights/), [third_party/](third_party/)에서 관리합니다. 공용 저장소에 포함할 결과물은 출처·버전과 재현 또는 접근 방법을 기록합니다. 실험용 패치와 수치는 적용한 시점의 코드와 함께 보존합니다.
+
+기존 병렬 개발 절차와 규약 변경 시 협의 범위, Task별 점검 명령은 [단계별 개발 방법](docs/team-development.md)에 있다.
